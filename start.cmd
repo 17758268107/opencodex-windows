@@ -1,44 +1,29 @@
 @echo off
-REM ════════════════════════════════════════════════════════════════════
-REM  OpenCodex Windows Launcher
-REM  Builds (if needed) and starts the OpenCodex Windows server.
-REM ════════════════════════════════════════════════════════════════════
+echo ========================================
+echo  OpenCodex Windows - Starting...
+echo ========================================
+echo.
 
-setlocal EnableExtensions EnableDelayedExpansion
-
-cd /d "%~dp0"
-
-REM ─── Sanity checks ───
-where node >nul 2>nul
+echo [1/3] Installing dependencies...
+call npm install
 if errorlevel 1 (
-    echo [OpenCodex] Node.js is required but not found on PATH.
-    echo [OpenCodex] Please install Node.js v18+ from https://nodejs.org/
+    echo ERROR: npm install failed
+    pause
     exit /b 1
 )
 
-for /f "tokens=1" %%v in ('node -p "process.versions.node"') do set NODE_VER=%%v
-echo [OpenCodex] Detected Node.js v%NODE_VER%
-
-REM ─── Install dependencies on first run ───
-if not exist "node_modules" (
-    echo [OpenCodex] Installing dependencies...
-    call npm install
-    if errorlevel 1 (
-        echo [OpenCodex] npm install failed.
-        exit /b 1
-    )
-) else (
-    REM ─── Build if dist is missing or stale ───
-    if not exist "dist\server.js" (
-        echo [OpenCodex] Building TypeScript sources...
-        call npm run build
-        if errorlevel 1 (
-            echo [OpenCodex] Build failed.
-            exit /b 1
-        )
-    )
+echo.
+echo [2/3] Building TypeScript...
+call npx tsc
+if errorlevel 1 (
+    echo ERROR: TypeScript build failed
+    pause
+    exit /b 1
 )
 
-echo [OpenCodex] Starting server on http://localhost:8765/dashboard
 echo.
-node dist\server.js
+echo [3/3] Starting server...
+echo.
+echo Dashboard: http://localhost:8765/dashboard
+echo.
+node dist/server.js
