@@ -1,0 +1,49 @@
+[workspace]
+resolver = "2"
+members = [
+    "core",
+]
+
+# The `core` crate can be built both as:
+#   - a normal Rust library (default `rlib`); and
+#   - a C-ABI dynamic library exposed to Node.js via N-API
+#     by passing `--features napi-binding` and a small `cdylib` shim
+#     (see `core/Cargo.toml` and `core/node-binding/`).
+#
+# The workspace intentionally stays tiny: it is a cross-platform engine
+# that the existing TypeScript host (`src/`) calls into. It does NOT
+# depend on any TypeScript build artifacts.
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["OpenCodex Contributors"]
+description = "Cross-platform OS adapter core for the OpenCodex engine."
+
+[workspace.dependencies]
+# Async runtime + traits
+tokio = { version = "1.40", default-features = false, features = ["rt-multi-thread", "macros", "sync", "time", "fs", "process"] }
+async-trait = "0.1"
+futures = "0.3"
+
+# Errors
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Image / pixel buffers
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# IPC (stdio JSON-RPC between Node and the opencodex-core binary).
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+base64 = "0.22"
+
+# (Windows-only) Win32 bindings — declared in `core/Cargo.toml`
+# under `[target.'cfg(windows)'.dependencies]`. Pinned to 0.58 to
+# match the planned MSRV and the rest of the Rust ecosystem in
+# mid-2025. Bump together with the rest of the workspace.

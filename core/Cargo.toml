@@ -1,0 +1,71 @@
+[package]
+name = "opencodex-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description.workspace = true
+
+[lib]
+# Expose both `rlib` (so the `examples/inspect.rs` bin can link it)
+# and `cdylib` (so Node.js can load it via N-API / `napi-rs`).
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "opencodex-core-bridge"
+path = "src/bin/opencodex_core.rs"
+
+[features]
+# Default: pure Rust cross-platform engine, no Node binding.
+default = ["dxgi"]
+# Compile the optional Node.js N-API surface (see `node-binding/`).
+napi-binding = []
+# Use DXGI Desktop Duplication API for screenshot (faster than BitBlt).
+# Falls back to BitBlt automatically if DXGI init fails (e.g. no GPU driver).
+dxgi = []
+
+[dependencies]
+tokio      = { workspace = true }
+async-trait = { workspace = true }
+futures    = { workspace = true }
+thiserror  = { workspace = true }
+anyhow     = { workspace = true }
+image      = { workspace = true }
+log        = { workspace = true }
+env_logger = { workspace = true }
+serde      = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+base64     = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Input",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Threading",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+] }
+
+# `macos.rs` and `linux.rs` are scaffolded but will pull additional
+# crates once implemented. They are listed here commented-out so the
+# reader can see the intended dependency surface:
+#
+# [target.'cfg(target_os = "macos")'.dependencies]
+# core-foundation = "0.10"
+# core-graphics    = "0.23"
+# objc             = "0.2"
+# cocoa            = "0.25"
+#
+# [target.'cfg(target_os = "linux")'.dependencies]
+# x11rb            = "0.13"   # X11 / XCB client
+# wayland-client   = "0.31"   # wlr-screencopy-unstable-v1
+# zbus             = "4"      # xdg-desktop-portal ScreenCast
+
+[[example]]
+name = "inspect"
+path = "examples/inspect.rs"

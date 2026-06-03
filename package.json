@@ -1,0 +1,28 @@
+{
+  "name": "opencodex-windows",
+  "version": "0.1.0",
+  "description": "OpenCodex - The Unified Codex Desktop Unlocker for Windows (PowerShell + User32 + System.Drawing backend).",
+  "type": "module",
+  "main": "dist/server.js",
+  "bin": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsc --watch",
+    "postinstall": "tsc",
+    "test:smoke": "node test_opencodex.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.19",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "os": [
+    "win32"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "OpenCodex cu-v2 Bridge",
+  "version": "0.1.0",
+  "description": "Bridges Codex computer-use commands into the active browser tab via a native messaging host.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "nativeMessaging",
+    "tabs",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "OpenCodex cu-v2 ready",
+    "default_icon": "icon-32.png"
+  },
+  "icons": {
+    "32": "icon-32.png",
+    "128": "icon-128.png"
+  }
+}

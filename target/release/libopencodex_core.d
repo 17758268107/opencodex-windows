@@ -1,0 +1,1 @@
+C:\Users\Administrator\opencodex-windows\target\release\libopencodex_core.rlib: C:\Users\Administrator\opencodex-windows\core\src\adapter.rs C:\Users\Administrator\opencodex-windows\core\src\lib.rs C:\Users\Administrator\opencodex-windows\core\src\os\mod.rs C:\Users\Administrator\opencodex-windows\core\src\os\windows.rs
